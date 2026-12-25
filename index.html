@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Memories | Morris</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffe4a3;--blue:#8edcff;--glass:rgba(11,34,58,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#041020;color:white;font-family:Montserrat,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--gold));z-index:100;width:0}
+#snow,#stars,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:8}
+#stars{z-index:0}
+#fireworks{z-index:50}
+.aurora{position:fixed;inset:-50%;z-index:0;pointer-events:none;background:conic-gradient(transparent,#24d9a52a,#9279e852,transparent,#41d5e552,transparent);filter:blur(110px);animation:aurora 17s infinite alternate}
+@keyframes aurora{to{transform:rotate(55deg) scale(1.4)}}
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse,#174565,#020812);display:grid;place-items:center;text-align:center;transition:1.2s;overflow:hidden}
+#intro.hide{opacity:0;visibility:hidden;transform:scale(1.1)}
+.intro-content{padding:25px;animation:appear 1.5s both}
+.intro-icon{font-size:85px;animation:float 3s infinite}
+.intro-content h1{font:700 clamp(35px,8vw,75px) Comfortaa;color:var(--gold);margin:20px 0;text-shadow:0 0 35px #ffe2a188}
+.intro-content p{color:#c3d8ed;line-height:2}
+.gold-btn{display:inline-block;padding:15px 27px;border:0;border-radius:30px;color:#17253a;background:linear-gradient(120deg,#fff0c8,#d9a448);font-weight:800;margin-top:25px;box-shadow:0 0 25px #ffdb8950;transition:.3s}
+.gold-btn:hover{transform:scale(1.07);box-shadow:0 0 40px #ffe2a1aa}
+@keyframes appear{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-15px) rotate(5deg)}}
+header{position:fixed;top:0;left:0;width:100%;z-index:30;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;background:#061326c9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff19}
+.logo{font:700 18px Comfortaa;color:var(--gold)}
+nav{display:flex;gap:18px}
+nav a{font-size:10px;font-weight:800;color:#c3d5e9;transition:.3s}
+nav a:hover{color:var(--gold)}
+.tools{display:flex;gap:5px}
+.icon-btn{border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:50%;width:37px;height:37px;font-size:16px;transition:.3s}
+.icon-btn:hover{background:#ffffff30;transform:rotate(15deg)}
+.bulbs{position:fixed;top:0;left:0;width:100%;height:32px;z-index:29;display:flex;justify-content:space-around;pointer-events:none}
+.bulbs i{width:9px;height:14px;border-radius:50%;background:#ff7181;box-shadow:0 0 15px currentColor;animation:blink .7s infinite alternate}
+.bulbs i:nth-child(3n){background:#ffe38c;animation-delay:.3s}
+.bulbs i:nth-child(3n+1){background:#8be5ff;animation-delay:.7s}
+.bulbs i:nth-child(3n+2){background:#83e6a9;animation-delay:1s}
+@keyframes blink{to{filter:brightness(2.2);transform:scale(1.35)}}
+.hero{min-height:100vh;position:relative;z-index:2;display:grid;place-items:center;text-align:center;padding:130px 20px 70px;overflow:hidden}
+.hero-inner{position:relative;max-width:850px;animation:appear 1.8s both}
+.eyebrow{font-size:11px;letter-spacing:5px;color:var(--blue)}
+h1.main-title{font:700 clamp(35px,8vw,85px)/1.3 Comfortaa;margin:25px 0;text-shadow:0 0 35px #8bd8ff66;animation:glow 4s infinite alternate}
+.main-title span{color:var(--gold)}
+@keyframes glow{to{text-shadow:0 0 40px #ffe2a1aa,0 0 80px #8edaff55}}
+.subtitle{max-width:650px;margin:auto;color:#c3d5e8;line-height:2;font-size:14px}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.outline-btn{display:inline-block;margin-top:25px;padding:14px 24px;border:1px solid #ffffff45;border-radius:30px;background:#ffffff0d;color:white;font-weight:700;transition:.3s}
+.outline-btn:hover{background:#ffffff25;transform:translateY(-5px)}
+.tree{width:150px;height:170px;position:relative;margin:40px auto 0;animation:float 4s infinite}
+.layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176b4d}
+.l1{--w:37px;--h:55px;top:15px}
+.l2{--w:55px;--h:68px;top:45px;border-bottom-color:#125c41}
+.l3{--w:75px;--h:78px;top:78px;border-bottom-color:#104d37}
+.tree .star{position:absolute;top:-10px;left:60px;font-size:30px;color:var(--gold);animation:twinkle .8s infinite alternate}
+.trunk{position:absolute;top:145px;left:67px;width:16px;height:20px;background:#805438}
+.ball{position:absolute;width:11px;height:11px;border-radius:50%;background:#ffe38c;box-shadow:0 0 12px currentColor;animation:twinkle 1s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.6);filter:brightness(2)}}
+section{padding:100px 7%;position:relative;z-index:2}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:var(--gold);letter-spacing:4px;font-size:10px;font-weight:800}
+.heading h2{font:700 clamp(27px,5vw,43px) Comfortaa;margin:15px 0}
+.heading p{font-size:13px;line-height:1.9;color:#b9cde2}
+.glass{background:var(--glass);border:1px solid #ffffff20;backdrop-filter:blur(18px);border-radius:23px;box-shadow:0 20px 60px #0005}
+.story{max-width:900px;margin:auto;padding:35px;line-height:2;color:#d5e5f3;font-size:14px}
+.story strong{color:var(--gold)}
+.cards{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:27px;transition:.4s;position:relative;overflow:hidden}
+.card:hover{transform:perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-10px);border-color:#ffe2a188;box-shadow:0 25px 60px #70cfff30}
+.card .emoji{font-size:37px;margin-bottom:17px}
+.card h3{font:700 17px Comfortaa;color:var(--gold);margin-bottom:12px}
+.card p{font-size:12px;line-height:1.9;color:#c4d4e5}
+.gallery{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.photo{position:relative;overflow:hidden;cursor:zoom-in;border-radius:22px;min-height:280px}
+.photo img{width:100%;height:350px;object-fit:cover;display:block;transition:.8s}
+.photo:hover img{transform:scale(1.1)}
+.photo figcaption{position:absolute;bottom:0;left:0;width:100%;padding:35px 20px 20px;background:linear-gradient(transparent,#000e);font-size:13px;font-weight:700}
+.timeline{max-width:850px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:linear-gradient(#8edaff,#ffe2a1,#b79aff,#8edaff);background-size:100% 300%;animation:line 5s linear infinite}
+@keyframes line{to{background-position:0 300%}}
+.event{margin:0 0 20px 55px;padding:24px;position:relative;opacity:0;transform:translateX(30px);transition:1s}
+.event.show{opacity:1;transform:none}
+.event:before{content:"❄";position:absolute;left:-48px;top:22px;color:var(--gold);font-size:23px;animation:twinkle 2s infinite alternate}
+.event h3{font:700 17px Comfortaa;color:var(--gold);margin-bottom:10px}
+.event p{font-size:12px;line-height:1.9;color:#c4d4e5}
+.event small{color:var(--blue);letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1000px;margin:35px auto}
+.stat{text-align:center;padding:25px;transition:.4s}
+.stat:hover{transform:translateY(-8px)}
+.stat b{display:block;font:700 35px Comfortaa;color:var(--gold)}
+.stat span{font-size:10px;color:#c5d5e5;display:block;margin-top:10px}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:950px;margin:auto}
+.letter{padding:30px;line-height:2;color:#c9d9e9;font-size:13px;transition:.4s}
+.letter:hover{transform:translateY(-7px)}
+.letter h3{font:700 20px Comfortaa;color:var(--gold);margin-bottom:17px}
+.letter .sign{color:var(--blue);margin-top:20px}
+.achievements{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.achievement{padding:22px;display:flex;gap:15px;align-items:center;transition:.4s}
+.achievement:hover{transform:translateX(8px)}
+.achievement i{font-style:normal;font-size:30px}
+.achievement b{color:var(--gold);font-size:13px}
+.achievement p{font-size:11px;color:#c2d4e7;margin-top:5px;line-height:1.7}
+.quote{max-width:850px;margin:auto;text-align:center;padding:45px}
+.quote blockquote{font:600 clamp(18px,3vw,26px)/1.7 Comfortaa}
+.quote small{color:var(--gold);letter-spacing:3px}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;margin:auto}
+.gift-card{text-align:center;padding:25px;cursor:pointer;transition:.4s}
+.gift-card:hover{transform:translateY(-10px) scale(1.03)}
+.gift-card div{font-size:55px;animation:float 3s infinite;filter:drop-shadow(0 0 15px #ffe2a177)}
+.gift-card h3{color:var(--gold);font:700 15px Comfortaa;margin:12px}
+.gift-card p{font-size:11px;color:#c5d5e5}
+#countdown{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:30px auto}
+.timebox{min-width:75px;padding:17px 10px;text-align:center}
+.timebox b{font:700 28px Comfortaa;color:var(--gold);display:block}
+.timebox span{font-size:9px;color:#c4d4e5}
+footer{position:relative;z-index:2;text-align:center;padding:70px 20px;color:#9eb7ce;font-size:11px;line-height:2}
+footer b{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(5px);transition:1s}
+.reveal.show{opacity:1;transform:none;filter:blur(0)}
+#top{position:fixed;bottom:22px;right:22px;z-index:35;width:45px;height:45px;border-radius:50%;background:#173451;color:white;border:1px solid #ffffff30;opacity:0;pointer-events:none;transition:.3s}
+#top.visible{opacity:1;pointer-events:auto}
+.modal-bg{position:fixed;inset:0;background:#020813ed;z-index:80;display:none;place-items:center;padding:20px}
+.modal-bg.open{display:grid}
+.modal{max-width:520px;width:100%;padding:35px;text-align:center;animation:appear .5s}
+.modal h2{font:700 25px Comfortaa;color:var(--gold);margin:15px}
+.modal p{font-size:13px;line-height:2;color:#c9d9e9}
+.modal button{margin-top:20px}
+#lightbox img{max-width:95%;max-height:85vh;border-radius:18px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);z-index:120;background:#173b56;padding:14px 24px;border:1px solid #ffffff33;border-radius:30px;font-size:12px;transition:.5s;box-shadow:0 10px 40px #0008;white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+.floating-decoration{position:fixed;z-index:2;pointer-events:none;font-size:25px;animation:decorationFloat 8s ease-in-out infinite;opacity:.7}
+@keyframes decorationFloat{0%,100%{transform:translateY(0) rotate(-15deg)}50%{transform:translateY(-45px) rotate(20deg)}}
+.snow-emoji{position:fixed;z-index:7;pointer-events:none;top:-50px;animation:emojiFall linear forwards}
+@keyframes emojiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:.1}}
+@media(max-width:800px){nav{display:none}.cards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){section{padding:70px 5%}.gallery,.letters,.achievements,.gift-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.photo img{height:260px}header{padding:12px 4%}.logo{font-size:14px}.floating-decoration{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="aurora" id="aurora"></div>
+<canvas id="stars"></canvas>
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div id="intro">
+ <div class="intro-content">
+  <div class="intro-icon">🎄</div>
+  <div class="eyebrow">A CHRISTMAS STORY</div>
+  <h1>Christmas<br>Memories</h1>
+  <p>Історія двох людей.<br>Один рік. Безліч спогадів.</p>
+  <button class="gold-btn" id="enter">ВІДКРИТИ НАШУ ІСТОРІЮ ✨</button>
+  <p style="font-size:10px;margin-top:25px">ТИМОФІЙ МОРРІС & КЕВІН МОРРІС</p>
+ </div>
+</div>
+
+<div class="bulbs" id="bulbs"></div>
+<header>
+ <div class="logo">✦ T & K</div>
+ <nav>
+  <a href="#story">ІСТОРІЯ</a><a href="#photos">ФОТО</a><a href="#timeline">ШЛЯХ</a><a href="#letters">ЛИСТИ</a><a href="#gifts">ПОДАРУНКИ</a>
+ </nav>
+ <div class="tools">
+  <button class="icon-btn" id="snowToggle" title="Сніг">❄️</button>
+  <button class="icon-btn" id="lightToggle" title="Гірлянди">💡</button>
+  <button class="icon-btn" id="auroraToggle" title="Сяйво">🌌</button>
+  <button class="icon-btn" id="musicToggle" title="Музика">🔇</button>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">✧ РІЗДВЯНА ІСТОРІЯ 2026 ✧</div>
+  <h1 class="main-title">Тимофій Морріс <span>&</span><br>Кевін Морріс</h1>
+  <p class="subtitle">Історія, яка почалася зі звичайного знайомства в ЗСУ, пройшла через різні організації, виклики та досягнення, а згодом перетворилася на справжню спільну справу.</p>
+  <div class="hero-buttons">
+   <a href="#story" class="gold-btn">Почати подорож ↓</a>
+   <a href="#photos" class="outline-btn">Наші фотографії 📸</a>
+  </div>
+  <div class="tree">
+   <div class="star">★</div><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+   <i class="ball" style="top:65px;left:65px;background:#ff7584"></i>
+   <i class="ball" style="top:100px;left:35px;background:#ffe38c"></i>
+   <i class="ball" style="top:115px;left:95px;background:#8be5ff"></i>
+   <div class="trunk"></div>
+  </div>
+  <p style="font-size:10px;color:#a9c6df;letter-spacing:3px;margin-top:20px">SCROLL TO EXPLORE</p>
+ </div>
+</section>
+
+<section id="story">
+ <div class="heading reveal"><small>НАША ІСТОРІЯ</small><h2>Більше, ніж просто знайомство</h2><p>Два погляди. Одна історія. Багато спільних моментів.</p></div>
+ <div class="story glass reveal">
+ Усе почалося не з великих планів і не з думок про майбутні посади. Це було звичайне знайомство на проєкті, яке поступово переросло в спільну роботу, довіру та товаришування.
+ <br><br>За цей час були різні організації, нові можливості, непрості рішення, помилки, конфлікти та перемоги. Ми не завжди знали, що буде далі, але продовжували рухатися вперед.
+ <br><br><strong>Найцінніше в цій історії — не назви посад, а люди, з якими ми пройшли цей шлях.</strong>
+ </div>
+</section>
+
+<section>
+ <div class="heading reveal"><small>НАШІ ОСОБЛИВОСТІ</small><h2>Що зробило цей рік особливим?</h2></div>
+ <div class="cards">
+  <div class="card glass reveal"><div class="emoji">🤝</div><h3>Командна робота</h3><p>Спільні завдання, підтримка та розуміння, що разом можна досягти більшого.</p></div>
+  <div class="card glass reveal"><div class="emoji">🏛️</div><h3>Державні організації</h3><p>Досвід у різних фракціях, нові обов'язки та відповідальність за спільний результат.</p></div>
+  <div class="card glass reveal"><div class="emoji">🌟</div><h3>Нові можливості</h3><p>Поступове повернення довіри, нові посади та можливість розвиватися.</p></div>
+  <div class="card glass reveal"><div class="emoji">🌙</div><h3>Нічні зміни</h3><p>Довгі вечори на проєкті, спільні справи та моменти, які запам'яталися.</p></div>
+  <div class="card glass reveal"><div class="emoji">💬</div><h3>Спілкування</h3><p>Нові знайомства, розмови, жарти та люди, які стали частиною нашої історії.</p></div>
+  <div class="card glass reveal"><div class="emoji">💎</div><h3>MorrisFamQ</h3><p>Власна спільнота, яка стала окремою важливою частиною нашого шляху.</p></div>
+ </div>
+</section>
+
+<section id="photos">
+ <div class="heading reveal"><small>НАШ ФОТОАРХІВ</small><h2>Моменти, які залишаються 📸</h2><p>Натисни на фотографію, щоб переглянути її у великому форматі.</p></div>
+ <div class="gallery">
+  <figure class="photo glass reveal" onclick="openPhoto('photo-1.jpg')"><img src="photo-1.jpg" alt="Спільний спогад 1"><figcaption>✦ Перші спільні моменти</figcaption></figure>
+  <figure class="photo glass reveal" onclick="openPhoto('photo-2.jpg')"><img src="photo-2.jpg" alt="Спільний спогад 2"><figcaption>✦ Історія, яка продовжується</figcaption></figure>
+ </div>
+ <div class="story glass reveal" style="margin-top:25px;text-align:center"><strong>Кожна фотографія — це окрема історія.</strong><br>Іноді один кадр може нагадати набагато більше, ніж тисячі слів.</div>
+</section>
+
+<section id="timeline">
+ <div class="heading reveal"><small>ХРОНОЛОГІЯ</small><h2>Наш шлях поетапно</h2><p>Від перших знайомств до власної спільноти.</p></div>
+ <div class="timeline">
+  <div class="event glass"><small>ЕТАП 01</small><h3>⚔️ Збройні Сили України</h3><p>Тимофій отримує посаду майора ЗСУ та знайомиться із заступником керівника Кевіном Батурінцем. Починається спільна робота.</p></div>
+  <div class="event glass"><small>ЕТАП 02</small><h3>🚆 Укрзалізниця</h3><p>Новий досвід на посаді заступника керівника. Тимофій продовжує працювати у фракції до її видалення.</p></div>
+  <div class="event glass"><small>ЕТАП 03</small><h3>🔐 ДКВС</h3><p>Перехід на посаду заступника керівника. Нові завдання, складні ситуації та вирішення непорозумінь.</p></div>
+  <div class="event glass"><small>ЕТАП 04</small><h3>📺 Засоби масової інформації</h3><p>Повернення довіри адміністрації та отримання керівної посади. Розвиток організації та робота з колективом.</p></div>
+  <div class="event glass"><small>ЕТАП 05</small><h3>🛡️ Служба безпеки України</h3><p>Тимофій очолює СБУ та запрошує Кевіна Морріса до команди на посаду заступника керівника. Знову одна команда.</p></div>
+  <div class="event glass"><small>ЕТАП 06</small><h3>🚔 Національна поліція України</h3><p>Спочатку посада заступника, а згодом керівника НПУ. Новий напрямок і новий рівень відповідальності.</p></div>
+  <div class="event glass"><small>ЕТАП 07</small><h3>💎 MorrisFamQ</h3><p>Створення власної сім'ї, об'єднання людей та розвиток спільноти, яка стала важливою частиною нашої історії.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="heading reveal"><small>ТРОХИ СТАТИСТИКИ</small><h2>Цифри нашої історії</h2></div>
+ <div class="stats">
+  <div class="stat glass reveal"><b class="counter" data-target="7">0</b><span>ВАЖЛИВИХ ЕТАПІВ</span></div>
+  <div class="stat glass reveal"><b class="counter" data-target="25" data-suffix="+">0</b><span>АКТИВНИХ УЧАСНИКІВ</span></div>
+  <div class="stat glass reveal"><b>∞</b><span>СПІЛЬНИХ СПОГАДІВ</span></div>
+  <div class="stat glass reveal"><b>1</b><span>СПІЛЬНА ІСТОРІЯ</span></div>
+ </div>
+</section>
+
+<section id="letters">
+ <div class="heading reveal"><small>ДВА ПОГЛЯДИ</small><h2>Особисті спогади</h2><p>Ті самі події, але кожен пам'ятає їх по-своєму.</p></div>
+ <div class="letters">
+  <div class="letter glass reveal"><h3>✉️ Від Тимофія Морріса</h3>Для мене цей рік став можливістю довести самому собі, що навіть після помилок можна рухатися вперед. Я пройшов через різні організації, отримав нові посади та познайомився з багатьма людьми.<br><br>Але особливо ціную те, що наша спільна робота з Кевіном не завершилася після ЗСУ. Ми пройшли ще декілька етапів і створили власну справу.<div class="sign">З повагою, Тимофій Морріс.</div></div>
+  <div class="letter glass reveal"><h3>✉️ Від Кевіна Морріса</h3>Для мене все почалося зі звичайного знайомства в ЗСУ. Тоді я навіть не міг уявити, що згодом ми стільки всього пройдемо разом.<br><br>Було багато спільної роботи, нових знайомств та різних ситуацій. Приємно бачити, як наша історія продовжується, а MorrisFamQ поступово розвивається.<div class="sign">З повагою, Кевін Морріс.</div></div>
+ </div>
+</section>
+
+<section>
+ <div class="heading reveal"><small>НАШІ ДОСЯГНЕННЯ</small><h2>Те, чим ми пишаємося</h2></div>
+ <div class="achievements">
+  <div class="achievement glass reveal"><i>🏅</i><div><b>Повернення довіри</b><p>Новий початок після попередніх помилок.</p></div></div>
+  <div class="achievement glass reveal"><i>🏛️</i><div><b>Керівні посади</b><p>Досвід управління різними організаціями.</p></div></div>
+  <div class="achievement glass reveal"><i>🤝</i><div><b>Спільна команда</b><p>Повернення до роботи разом у СБУ.</p></div></div>
+  <div class="achievement glass reveal"><i>💎</i><div><b>Створення MorrisFamQ</b><p>Власна спільнота та понад 25 активних учасників.</p></div></div>
+ </div>
+</section>
+
+<section id="gifts">
+ <div class="heading reveal"><small>РІЗДВЯНЕ ДИВО</small><h2>Три особливі подарунки 🎁</h2><p>Кожен подарунок приховує маленьке послання.</p></div>
+ <div class="gift-grid">
+  <div class="gift-card glass reveal" onclick="gift(1)"><div>🎁</div><h3>Подарунок №1</h3><p>Відкрити спогад</p></div>
+  <div class="gift-card glass reveal" onclick="gift(2)"><div>🎄</div><h3>Подарунок №2</h3><p>Відкрити побажання</p></div>
+  <div class="gift-card glass reveal" onclick="gift(3)"><div>⭐</div><h3>Подарунок №3</h3><p>Відкрити сюрприз</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="heading reveal"><small>НОВОРІЧНИЙ МОМЕНТ</small><h2>До нового року залишилося</h2><p>Час для нових історій та нових можливостей.</p></div>
+ <div id="countdown">
+  <div class="timebox glass"><b id="days">00</b><span>ДНІВ</span></div>
+  <div class="timebox glass"><b id="hours">00</b><span>ГОДИН</span></div>
+  <div class="timebox glass"><b id="minutes">00</b><span>ХВИЛИН</span></div>
+  <div class="timebox glass"><b id="seconds">00</b><span>СЕКУНД</span></div>
+ </div>
+</section>
+
+<section>
+ <div class="quote glass reveal">
+  <div style="font-size:55px;margin-bottom:20px">❄️</div>
+  <blockquote>«Ми можемо помилятися, сперечатися та проходити складні періоди. Але найважливіше — пам'ятати, скільки всього ми пройшли разом».</blockquote>
+  <br><br><small>ТИМОФІЙ МОРРІС & КЕВІН МОРРІС</small>
+  <br><button class="gold-btn" onclick="fireworks()">✨ Запустити новорічне диво</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div style="font-size:40px;margin-bottom:15px">🎄</div>
+ <b>CHRISTMAS MEMORIES | MORRIS</b>
+ <p>Створено зі спогадів, тепла та спільної історії.</p>
+ <p>Тимофій Морріс та Кевін Морріс · 2026</p>
+ <p style="margin-top:20px">✦ Нехай попереду буде ще більше незабутніх моментів ✦</p>
+</footer>
+
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="modal-bg" id="modal"><div class="modal glass"><div style="font-size:55px" id="modalEmoji">🎁</div><h2 id="modalTitle">Подарунок</h2><p id="modalText"></p><button class="gold-btn" onclick="closeModal()">Закрити ✨</button></div></div>
+<div class="modal-bg" id="lightbox" onclick="if(event.target===this)closePhoto()"><div style="text-align:center"><button class="icon-btn" onclick="closePhoto()" style="margin-bottom:15px">✕</button><br><img id="largePhoto" src="" alt="Фото"></div></div>
+<div id="toast">✨ Збережено в наших спогадах</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+// ГІРЛЯНДА
+for(let i=0;i<48;i++){
+ let b=document.createElement('i');
+ b.style.animationDelay=Math.random()*2+'s';
+ $('bulbs').appendChild(b);
+}
+
+// НОВОРІЧНА МУЗИКА: ОРИГІНАЛЬНА МЕЛОДІЯ
+let musicOn=false;
+let audioContext=null;
+let masterVolume=null;
+let musicTimer=null;
+let noteIndex=0;
+
+const melody=[
+ [523.25,.35],[659.25,.35],[783.99,.55],
+ [659.25,.35],[783.99,.35],[880,.65],
+ [783.99,.35],[659.25,.35],[587.33,.55],
+ [523.25,.35],[587.33,.35],[659.25,.7],
+ [523.25,.35],[440,.35],[523.25,.7],
+ [587.33,.35],[659.25,.35],[783.99,.8],
+ [880,.35],[783.99,.35],[659.25,.7],
+ [587.33,.35],[523.25,.35],[440,.8]
+];
+
+async function startMusic(){
+ if(!audioContext){
+  audioContext=new(window.AudioContext||window.webkitAudioContext)();
+  masterVolume=audioContext.createGain();
+  masterVolume.gain.value=.48;
+  masterVolume.connect(audioContext.destination);
+ }
+ await audioContext.resume();
+ musicOn=true;
+ masterVolume.gain.setTargetAtTime(.48,audioContext.currentTime,.3);
+ noteIndex=0;
+ playNote();
+ $('musicToggle').textContent='🎵';
+ notify('Різдвяна музика грає 🎄');
+}
+
+function tone(freq,duration,volume=.055){
+ if(!musicOn)return;
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ osc.type='sine';
+ osc.frequency.value=freq;
+ const now=audioContext.currentTime;
+ gain.gain.setValueAtTime(.001,now);
+ gain.gain.linearRampToValueAtTime(volume,now+.06);
+ gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+ osc.connect(gain);
+ gain.connect(masterVolume);
+ osc.start(now);
+ osc.stop(now+duration);
+}
+
+function playNote(){
+ if(!musicOn)return;
+ const note=melody[noteIndex%melody.length];
+ tone(note[0],note[1]);
+ if(noteIndex%3===0)tone(note[0]*2,.65,.025);
+ if(noteIndex%4===0)tone(note[0]/2,.8,.018);
+ noteIndex++;
+ musicTimer=setTimeout(playNote,450);
+}
+
+function stopMusic(){
+ musicOn=false;
+ clearTimeout(musicTimer);
+ if(masterVolume){
+  masterVolume.gain.setTargetAtTime(0,audioContext.currentTime,.12);
+ }
+ $('musicToggle').textContent='🔇';
+ notify('Музику вимкнено');
+}
+
+$('musicToggle').onclick=()=>{
+ if(musicOn)stopMusic();
+ else startMusic();
+};
+
+// ВХІД І АВТОЗАПУСК ПІСЛЯ НАТИСКАННЯ
+$('enter').onclick=async()=>{
+ $('intro').classList.add('hide');
+ try{await startMusic()}catch(e){notify('Натисни 🎵 для музики')}
+ fireworks();
+};
+
+// СНІГ
+const snow=$('snow'),ctx=snow.getContext('2d');
+let snowEnabled=true,flakes=[];
+function resize(){
+ let d=Math.min(devicePixelRatio||1,2);
+ snow.width=innerWidth*d;snow.height=innerHeight*d;
+ snow.style.width=innerWidth+'px';snow.style.height=innerHeight+'px';
+ ctx.setTransform(d,0,0,d,0,0);
+ flakes=Array.from({length:170},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+.5,v:Math.random()*1.5+.4,w:Math.random()-.5}));
+}
+function snowLoop(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(snowEnabled)flakes.forEach(f=>{
+  ctx.fillStyle='rgba(255,255,255,.8)';
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+  f.y+=f.v;f.x+=f.w+Math.sin(f.y/35)*.3;
+  if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth}
+ });
+ requestAnimationFrame(snowLoop);
+}
+resize();addEventListener('resize',resize);snowLoop();
+
+// ЗІРКИ
+const starCanvas=$('stars'),sctx=starCanvas.getContext('2d');
+let starData=[];
+function resizeStars(){
+ let d=Math.min(devicePixelRatio||1,2);
+ starCanvas.width=innerWidth*d;starCanvas.height=innerHeight*d;
+ starCanvas.style.width=innerWidth+'px';starCanvas.style.height=innerHeight+'px';
+ sctx.setTransform(d,0,0,d,0,0);
+ starData=Array.from({length:90},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7,p:Math.random()*6}));
+}
+function starLoop(){
+ sctx.clearRect(0,0,innerWidth,innerHeight);
+ starData.forEach(s=>{
+  s.p+=.025;sctx.globalAlpha=.2+(Math.sin(s.p)+1)*.3;
+  sctx.fillStyle='#d9f1ff';sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fill();
+ });
+ sctx.globalAlpha=1;requestAnimationFrame(starLoop);
+}
+resizeStars();addEventListener('resize',resizeStars);starLoop();
+
+// ПОЯВА ЕЛЕМЕНТІВ
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal,.event').forEach(e=>observer.observe(e));
+
+// ПРОГРЕС
+addEventListener('scroll',()=>{
+ let max=document.documentElement.scrollHeight-innerHeight;
+ $('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+ $('top').classList.toggle('visible',scrollY>400);
+});
+
+// НАЛАШТУВАННЯ
+$('snowToggle').onclick=()=>{
+ snowEnabled=!snowEnabled;
+ $('snowToggle').style.opacity=snowEnabled?1:.4;
+ notify(snowEnabled?'Сніг увімкнено ❄️':'Сніг вимкнено');
+};
+$('lightToggle').onclick=()=>{
+ let g=$('bulbs');
+ g.style.display=g.style.display==='none'?'flex':'none';
+ notify('Гірлянди змінено 💡');
+};
+$('auroraToggle').onclick=()=>{
+ $('aurora').style.opacity=$('aurora').style.opacity==='0'?'1':'0';
+ notify('Північне сяйво змінено 🌌');
+};
+
+// ФОТО
+function openPhoto(src){
+ $('largePhoto').src=src;
+ $('lightbox').classList.add('open');
+}
+function closePhoto(){$('lightbox').classList.remove('open')}
+
+// ПОДАРУНКИ
+const gifts={
+ 1:['📸','Спогади','Найкращі моменти — це ті, які залишаються з нами навіть після завершення подій. Дякуємо за спільний шлях!'],
+ 2:['🎄','Різдвяне побажання','Нехай новий рік принесе нові можливості, щирих людей, цікаві пригоди та багато приводів для радості!'],
+ 3:['⭐','Особливий сюрприз','Попереду ще багато історій, які тільки чекають свого часу. Нехай ваша спільна справа продовжує розвиватися!']
+};
+function gift(n){
+ let g=gifts[n];
+ $('modalEmoji').textContent=g[0];
+ $('modalTitle').textContent=g[1];
+ $('modalText').textContent=g[2];
+ $('modal').classList.add('open');
+}
+function closeModal(){$('modal').classList.remove('open')}
+
+// ВІДЛІК ДО НОВОГО РОКУ
+function countdown(){
+ let now=new Date(),target=new Date(now.getFullYear()+1,0,1);
+ let diff=Math.max(0,target-now);
+ $('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+ $('hours').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+ $('minutes').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+ $('seconds').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+}
+countdown();setInterval(countdown,1000);
+
+// ЛІЧИЛЬНИКИ
+const counters=document.querySelectorAll('.counter');
+const counterObserver=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   let el=e.target,target=Number(el.dataset.target),suffix=el.dataset.suffix||'',start=performance.now();
+   function update(now){
+    let p=Math.min((now-start)/1600,1);
+    el.textContent=Math.floor(target*(1-Math.pow(1-p,3)))+suffix;
+    if(p<1)requestAnimationFrame(update);
+   }
+   requestAnimationFrame(update);counterObserver.unobserve(el);
+  }
+ });
+});
+counters.forEach(c=>counterObserver.observe(c));
+
+// ФЕЄРВЕРК
+const fw=$('fireworks'),fctx=fw.getContext('2d');
+let particles=[];
+function fireworks(){
+ fw.width=innerWidth;fw.height=innerHeight;
+ for(let j=0;j<7;j++){
+  let x=Math.random()*fw.width,y=Math.random()*fw.height*.55;
+  for(let i=0;i<55;i++){
+   let a=Math.random()*Math.PI*2,v=Math.random()*5+1;
+   particles.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:1,color:['#ffe2a1','#8edaff','#ff8297','#b79aff'][j%4]});
+  }
+ }
+ notify('Нехай здійснюються мрії! ✨');
+}
+function animateFireworks(){
+ fctx.clearRect(0,0,fw.width,fw.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.life-=.012;
+  fctx.globalAlpha=p.life;fctx.fillStyle=p.color;
+  fctx.beginPath();fctx.arc(p.x,p.y,2,0,Math.PI*2);fctx.fill();
+ });
+ fctx.globalAlpha=1;requestAnimationFrame(animateFireworks);
+}
+fw.width=innerWidth;fw.height=innerHeight;
+addEventListener('resize',()=>{fw.width=innerWidth;fw.height=innerHeight});
+animateFireworks();
+
+// ЛІТАЮЧІ ПРИКРАСИ
+const decorations=['❄️','✨','⭐','🎄','🔔','🎁'];
+for(let i=0;i<18;i++){
+ let el=document.createElement('div');
+ el.className='floating-decoration';
+ el.textContent=decorations[i%decorations.length];
+ el.style.left=Math.random()*100+'vw';
+ el.style.top=Math.random()*100+'vh';
+ el.style.animationDelay=Math.random()*8+'s';
+ el.style.animationDuration=(5+Math.random()*8)+'s';
+ document.body.appendChild(el);
+}
+
+// ДОДАТКОВІ СНІЖИНКИ
+function createSnowEmoji(){
+ let el=document.createElement('div');
+ el.className='snow-emoji';
+ el.textContent=['❄','✦','❅','❄'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.fontSize=(10+Math.random()*20)+'px';
+ el.style.setProperty('--drift',(Math.random()*160-80)+'px');
+ el.style.animationDuration=(6+Math.random()*8)+'s';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),15000);
+}
+setInterval(createSnowEmoji,350);
+
+// СПОВІЩЕННЯ
+let toastTimer;
+function notify(message){
+ $('toast').textContent=message;
+ $('toast').classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600);
+}
+
+// КЛАВІАТУРА
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();closePhoto()}
+});
+</script>
+</body>
+</html>
