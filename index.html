@@ -628,12 +628,30 @@ $('volume').addEventListener('input',()=>{
  }
 });
 
-// ВХІД НА САЙТ
-$('enter').onclick=()=>{
- $('intro').classList.add('hide');
- fireworks();
- notify('Ласкаво просимо до нашої історії! 🎄');
-};
+// ВІДКРИТТЯ ІСТОРІЇ
+document.addEventListener('DOMContentLoaded', function() {
+    const enterButton = document.getElementById('enter');
+    const intro = document.getElementById('intro');
+
+    if (!enterButton || !intro) {
+        console.error('Не знайдено кнопку або заставку');
+        return;
+    }
+
+    enterButton.addEventListener('click', function() {
+        intro.style.opacity = '0';
+        intro.style.visibility = 'hidden';
+        intro.style.pointerEvents = 'none';
+
+        setTimeout(function() {
+            intro.style.display = 'none';
+        }, 1200);
+
+        if (typeof fireworks === 'function') {
+            fireworks();
+        }
+    });
+});
 
 // СНІГ
 const snow=$('snow');
