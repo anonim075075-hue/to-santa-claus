@@ -331,20 +331,21 @@ let musicTimer = null;
 let noteIndex = 0;
 
 const melody = [
- [523.25,0.55],[659.25,0.55],[783.99,0.8],
- [659.25,0.55],[587.33,0.55],[523.25,0.9],
- [440.00,0.55],[523.25,0.55],[659.25,0.8],
- [587.33,0.55],[523.25,0.55],[493.88,0.9],
- [523.25,0.55],[587.33,0.55],[659.25,0.8],
- [783.99,0.55],[659.25,0.55],[587.33,0.9],
- [523.25,0.55],[493.88,0.55],[440.00,1.1]
+ [523.25,0.55],[659.25,0.55],[783.99,0.75],
+ [1046.50,0.85],[783.99,0.45],[659.25,0.65],
+ [587.33,0.55],[698.46,0.55],[880.00,0.85],
+ [1046.50,0.7],[880.00,0.5],[783.99,0.85],
+ [659.25,0.55],[783.99,0.55],[987.77,0.85],
+ [1174.66,0.75],[987.77,0.5],[880.00,0.9],
+ [783.99,0.55],[659.25,0.55],[587.33,0.8],
+ [523.25,1.1]
 ];
 
 async function startMusic() {
  if (!audioContext) {
   audioContext = new (window.AudioContext || window.webkitAudioContext)();
   masterVolume = audioContext.createGain();
-  masterVolume.gain.value = 0.35;
+  masterVolume.gain.value = 0.42;
   masterVolume.connect(audioContext.destination);
  }
 
@@ -353,33 +354,31 @@ async function startMusic() {
 
  musicOn = true;
  noteIndex = 0;
- masterVolume.gain.setTargetAtTime(0.35, audioContext.currentTime, 0.5);
-
+ masterVolume.gain.setTargetAtTime(0.42, audioContext.currentTime, 1);
  playNote();
 
  $('musicToggle').textContent = '🎵';
- notify('❄️ Тиха новорічна казка...');
+ notify('✨ Магія Різдва починається...');
 }
 
-function tone(freq, duration, volume = 0.035, type = 'sine') {
+function tone(freq, duration, volume = 0.035, type = 'sine', delay = 0) {
  if (!musicOn) return;
 
  const osc = audioContext.createOscillator();
  const gain = audioContext.createGain();
- const now = audioContext.currentTime;
+ const now = audioContext.currentTime + delay;
 
  osc.type = type;
- osc.frequency.value = freq;
+ osc.frequency.setValueAtTime(freq, now);
 
  gain.gain.setValueAtTime(0.001, now);
- gain.gain.linearRampToValueAtTime(volume, now + 0.12);
- gain.gain.setTargetAtTime(0.001, now + duration * 0.65, 0.15);
+ gain.gain.linearRampToValueAtTime(volume, now + 0.15);
+ gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
  osc.connect(gain);
  gain.connect(masterVolume);
-
  osc.start(now);
- osc.stop(now + duration);
+ osc.stop(now + duration + 0.05);
 }
 
 function playNote() {
@@ -387,19 +386,27 @@ function playNote() {
 
  const [freq, duration] = melody[noteIndex % melody.length];
 
- // М'яке піаніно
- tone(freq, duration, 0.045, 'sine');
+ // Основна мелодія — тепле піаніно
+ tone(freq, duration, 0.055, 'triangle');
 
- // Теплий музичний супровід
- tone(freq / 2, duration * 1.2, 0.025, 'triangle');
+ // М'яка гармонія
+ tone(freq * 1.25, duration, 0.018, 'sine');
 
- // Легкі різдвяні дзвіночки
- if (noteIndex % 3 === 0) {
-  tone(freq * 1.5, 0.45, 0.009, 'sine');
+ // Глибокий бас
+ tone(freq / 2, duration * 1.5, 0.035, 'sine');
+
+ // Різдвяні дзвіночки
+ if (noteIndex % 2 === 0) {
+  tone(freq * 1.5, 0.7, 0.012, 'sine', 0.12);
+ }
+
+ // Атмосферний акорд
+ if (noteIndex % 4 === 0) {
+  tone(freq * 0.75, 1.1, 0.012, 'triangle', 0.08);
  }
 
  noteIndex++;
- musicTimer = setTimeout(playNote, duration * 1000);
+ musicTimer = setTimeout(playNote, duration * 850);
 }
 
 function stopMusic() {
@@ -407,7 +414,9 @@ function stopMusic() {
  clearTimeout(musicTimer);
 
  if (masterVolume && audioContext) {
-  masterVolume.gain.setTargetAtTime(0, audioContext.currentTime, 0.2);
+  masterVolume.gain.setTargetAtTime(
+   0, audioContext.currentTime, 0.3
+  );
  }
 
  $('musicToggle').textContent = '🔇';
