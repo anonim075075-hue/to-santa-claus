@@ -628,13 +628,11 @@ $('volume').addEventListener('input',()=>{
  }
 });
 
-// ВХІД
-$('enter').onclick=async()=>{
+// ВХІД НА САЙТ
+$('enter').onclick=()=>{
  $('intro').classList.add('hide');
-
- await startMusic();
-
  fireworks();
+ notify('Ласкаво просимо до нашої історії! 🎄');
 };
 
 // СНІГ
