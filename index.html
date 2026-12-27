@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Memories | Morris</title>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--gold:#ffe4a3;--blue:#8edcff;--glass:rgba(11,34,58,.78)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,9 +36,12 @@ header{position:fixed;top:0;left:0;width:100%;z-index:30;padding:15px 5%;display
 nav{display:flex;gap:18px}
 nav a{font-size:10px;font-weight:800;color:#c3d5e9;transition:.3s}
 nav a:hover{color:var(--gold)}
-.tools{display:flex;gap:5px}
+.tools{display:flex;gap:7px;align-items:center}
 .icon-btn{border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:50%;width:37px;height:37px;font-size:16px;transition:.3s}
 .icon-btn:hover{background:#ffffff30;transform:rotate(15deg)}
+.music-control{display:flex;align-items:center;gap:9px;padding:5px 10px;border:1px solid #ffffff25;border-radius:25px;background:#ffffff0c}
+#volume{width:85px;accent-color:#ffe4a3;cursor:pointer}
+.volume-label{font-size:10px;color:#e4d5b5;min-width:27px}
 .bulbs{position:fixed;top:0;left:0;width:100%;height:32px;z-index:29;display:flex;justify-content:space-around;pointer-events:none}
 .bulbs i{width:9px;height:14px;border-radius:50%;background:#ff7181;box-shadow:0 0 15px currentColor;animation:blink .7s infinite alternate}
 .bulbs i:nth-child(3n){background:#ffe38c;animation-delay:.3s}
@@ -139,11 +143,34 @@ footer b{color:var(--gold)}
 @keyframes decorationFloat{0%,100%{transform:translateY(0) rotate(-15deg)}50%{transform:translateY(-45px) rotate(20deg)}}
 .snow-emoji{position:fixed;z-index:7;pointer-events:none;top:-50px;animation:emojiFall linear forwards}
 @keyframes emojiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:.1}}
-@media(max-width:800px){nav{display:none}.cards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
-@media(max-width:550px){section{padding:70px 5%}.gallery,.letters,.achievements,.gift-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.photo img{height:260px}header{padding:12px 4%}.logo{font-size:14px}.floating-decoration{font-size:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:800px){
+ nav{display:none}
+ .cards{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ header{padding:12px 3%}
+ .logo{font-size:14px}
+ .tools{gap:4px}
+ .music-control{gap:5px;padding:4px 6px}
+ #volume{width:65px}
+}
+@media(max-width:550px){
+ section{padding:70px 5%}
+ .gallery,.letters,.achievements,.gift-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .photo img{height:260px}
+ .floating-decoration{font-size:18px}
+ .icon-btn{width:32px;height:32px;font-size:14px}
+ #volume{width:48px}
+ .volume-label{font-size:9px}
+ .music-control{gap:3px}
+ .logo{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
+
 <body>
 
 <div id="progress"></div>
@@ -164,31 +191,44 @@ footer b{color:var(--gold)}
 </div>
 
 <div class="bulbs" id="bulbs"></div>
+
 <header>
  <div class="logo">✦ T & K</div>
  <nav>
-  <a href="#story">ІСТОРІЯ</a><a href="#photos">ФОТО</a><a href="#timeline">ШЛЯХ</a><a href="#letters">ЛИСТИ</a><a href="#gifts">ПОДАРУНКИ</a>
+  <a href="#story">ІСТОРІЯ</a>
+  <a href="#photos">ФОТО</a>
+  <a href="#timeline">ШЛЯХ</a>
+  <a href="#letters">ЛИСТИ</a>
+  <a href="#gifts">ПОДАРУНКИ</a>
  </nav>
  <div class="tools">
   <button class="icon-btn" id="snowToggle" title="Сніг">❄️</button>
   <button class="icon-btn" id="lightToggle" title="Гірлянди">💡</button>
   <button class="icon-btn" id="auroraToggle" title="Сяйво">🌌</button>
-  <button class="icon-btn" id="musicToggle" title="Музика">🔇</button>
+  <div class="music-control">
+   <button class="icon-btn" id="musicToggle" title="Увімкнути музику">🔇</button>
+   <input id="volume" type="range" min="0" max="100" value="65" title="Гучність">
+   <span class="volume-label" id="volumeLabel">65%</span>
+  </div>
  </div>
 </header>
 
 <main>
+
 <section class="hero">
  <div class="hero-inner">
   <div class="eyebrow">✧ РІЗДВЯНА ІСТОРІЯ 2026 ✧</div>
   <h1 class="main-title">Тимофій Морріс <span>&</span><br>Кевін Морріс</h1>
-  <p class="subtitle">Історія, яка почалася зі звичайного знайомства в ЗСУ, пройшла через різні організації, виклики та досягнення, а згодом перетворилася на справжню спільну справу.</p>
+  <p class="subtitle">Історія, яка почалася зі звичайного знайомства в ЗСУ, пройшла через різні організації, виклики та досягнення, а згодом перетворилася на справжню спільну сімейну справу.</p>
   <div class="hero-buttons">
    <a href="#story" class="gold-btn">Почати подорож ↓</a>
    <a href="#photos" class="outline-btn">Наші фотографії 📸</a>
   </div>
   <div class="tree">
-   <div class="star">★</div><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+   <div class="star">★</div>
+   <div class="layer l1"></div>
+   <div class="layer l2"></div>
+   <div class="layer l3"></div>
    <i class="ball" style="top:65px;left:65px;background:#ff7584"></i>
    <i class="ball" style="top:100px;left:35px;background:#ffe38c"></i>
    <i class="ball" style="top:115px;left:95px;background:#8be5ff"></i>
@@ -199,37 +239,61 @@ footer b{color:var(--gold)}
 </section>
 
 <section id="story">
- <div class="heading reveal"><small>НАША ІСТОРІЯ</small><h2>Більше, ніж просто знайомство</h2><p>Два погляди. Одна історія. Багато спільних моментів.</p></div>
+ <div class="heading reveal">
+  <small>НАША ІСТОРІЯ</small>
+  <h2>Більше, ніж просто знайомство</h2>
+  <p>Два погляди. Одна історія. Багато спільних моментів.</p>
+ </div>
  <div class="story glass reveal">
- Усе почалося не з великих планів і не з думок про майбутні посади. Це було звичайне знайомство на проєкті, яке поступово переросло в спільну роботу, довіру та товаришування.
- <br><br>За цей час були різні організації, нові можливості, непрості рішення, помилки, конфлікти та перемоги. Ми не завжди знали, що буде далі, але продовжували рухатися вперед.
- <br><br><strong>Найцінніше в цій історії — не назви посад, а люди, з якими ми пройшли цей шлях.</strong>
+  Усе почалося не з великих планів і не з думок про майбутні посади. Це було звичайне знайомство на проєкті, яке поступово переросло в хорошу дружбу — MorrisFamQ, нашу власну сім'ю.
+  <br><br>За цей час були різні організації, нові можливості, непрості рішення, помилки, конфлікти та перемоги. Ми не завжди знали, що буде далі, але продовжували рухатися вперед.
+  <br><br><strong>Найцінніше в цій історії — не назви посад, а люди, з якими ми пройшли цей шлях.</strong>
  </div>
 </section>
 
 <section>
- <div class="heading reveal"><small>НАШІ ОСОБЛИВОСТІ</small><h2>Що зробило цей рік особливим?</h2></div>
+ <div class="heading reveal">
+  <small>НАШІ ОСОБЛИВОСТІ</small>
+  <h2>Що зробило цей рік особливим?</h2>
+ </div>
  <div class="cards">
   <div class="card glass reveal"><div class="emoji">🤝</div><h3>Командна робота</h3><p>Спільні завдання, підтримка та розуміння, що разом можна досягти більшого.</p></div>
   <div class="card glass reveal"><div class="emoji">🏛️</div><h3>Державні організації</h3><p>Досвід у різних фракціях, нові обов'язки та відповідальність за спільний результат.</p></div>
   <div class="card glass reveal"><div class="emoji">🌟</div><h3>Нові можливості</h3><p>Поступове повернення довіри, нові посади та можливість розвиватися.</p></div>
   <div class="card glass reveal"><div class="emoji">🌙</div><h3>Нічні зміни</h3><p>Довгі вечори на проєкті, спільні справи та моменти, які запам'яталися.</p></div>
   <div class="card glass reveal"><div class="emoji">💬</div><h3>Спілкування</h3><p>Нові знайомства, розмови, жарти та люди, які стали частиною нашої історії.</p></div>
-  <div class="card glass reveal"><div class="emoji">💎</div><h3>MorrisFamQ</h3><p>Власна спільнота, яка стала окремою важливою частиною нашого шляху.</p></div>
+  <div class="card glass reveal"><div class="emoji">💎</div><h3>MorrisFamQ</h3><p>Наша власна сім'я, яку ми створили та продовжуємо розвивати разом.</p></div>
  </div>
 </section>
 
 <section id="photos">
- <div class="heading reveal"><small>НАШ ФОТОАРХІВ</small><h2>Моменти, які залишаються 📸</h2><p>Натисни на фотографію, щоб переглянути її у великому форматі.</p></div>
- <div class="gallery">
-  <figure class="photo glass reveal" onclick="openPhoto('photo-1.jpg')"><img src="photo-1.jpg" alt="Спільний спогад 1"><figcaption>✦ Перші спільні моменти</figcaption></figure>
-  <figure class="photo glass reveal" onclick="openPhoto('photo-2.jpg')"><img src="photo-2.jpg" alt="Спільний спогад 2"><figcaption>✦ Історія, яка продовжується</figcaption></figure>
+ <div class="heading reveal">
+  <small>НАШ ФОТОАРХІВ</small>
+  <h2>Моменти, які залишаються 📸</h2>
+  <p>Натисни на фотографію, щоб переглянути її у великому форматі.</p>
  </div>
- <div class="story glass reveal" style="margin-top:25px;text-align:center"><strong>Кожна фотографія — це окрема історія.</strong><br>Іноді один кадр може нагадати набагато більше, ніж тисячі слів.</div>
+ <div class="gallery">
+  <figure class="photo glass reveal" onclick="openPhoto('photo-1.jpg')">
+   <img src="photo-1.jpg" alt="Спільний спогад 1">
+   <figcaption>✦ Перші спільні моменти</figcaption>
+  </figure>
+  <figure class="photo glass reveal" onclick="openPhoto('photo-2.jpg')">
+   <img src="photo-2.jpg" alt="Спільний спогад 2">
+   <figcaption>✦ Історія, яка продовжується</figcaption>
+  </figure>
+ </div>
+ <div class="story glass reveal" style="margin-top:25px;text-align:center">
+  <strong>Кожна фотографія — це окрема історія.</strong><br>
+  Іноді один кадр може нагадати набагато більше, ніж тисячі слів.
+ </div>
 </section>
 
 <section id="timeline">
- <div class="heading reveal"><small>ХРОНОЛОГІЯ</small><h2>Наш шлях поетапно</h2><p>Від перших знайомств до власної спільноти.</p></div>
+ <div class="heading reveal">
+  <small>ХРОНОЛОГІЯ</small>
+  <h2>Наш шлях поетапно</h2>
+  <p>Від перших знайомств до власної сім'ї.</p>
+ </div>
  <div class="timeline">
   <div class="event glass"><small>ЕТАП 01</small><h3>⚔️ Збройні Сили України</h3><p>Тимофій отримує посаду майора ЗСУ та знайомиться із заступником керівника Кевіном Батурінцем. Починається спільна робота.</p></div>
   <div class="event glass"><small>ЕТАП 02</small><h3>🚆 Укрзалізниця</h3><p>Новий досвід на посаді заступника керівника. Тимофій продовжує працювати у фракції до її видалення.</p></div>
@@ -237,7 +301,7 @@ footer b{color:var(--gold)}
   <div class="event glass"><small>ЕТАП 04</small><h3>📺 Засоби масової інформації</h3><p>Повернення довіри адміністрації та отримання керівної посади. Розвиток організації та робота з колективом.</p></div>
   <div class="event glass"><small>ЕТАП 05</small><h3>🛡️ Служба безпеки України</h3><p>Тимофій очолює СБУ та запрошує Кевіна Морріса до команди на посаду заступника керівника. Знову одна команда.</p></div>
   <div class="event glass"><small>ЕТАП 06</small><h3>🚔 Національна поліція України</h3><p>Спочатку посада заступника, а згодом керівника НПУ. Новий напрямок і новий рівень відповідальності.</p></div>
-  <div class="event glass"><small>ЕТАП 07</small><h3>💎 MorrisFamQ</h3><p>Створення власної сім'ї, об'єднання людей та розвиток спільноти, яка стала важливою частиною нашої історії.</p></div>
+  <div class="event glass"><small>ЕТАП 07</small><h3>💎 MorrisFamQ</h3><p>Створення власної сім'ї, об'єднання близьких за духом людей та розвиток того, що стало важливою частиною нашої історії.</p></div>
  </div>
 </section>
 
@@ -245,17 +309,31 @@ footer b{color:var(--gold)}
  <div class="heading reveal"><small>ТРОХИ СТАТИСТИКИ</small><h2>Цифри нашої історії</h2></div>
  <div class="stats">
   <div class="stat glass reveal"><b class="counter" data-target="7">0</b><span>ВАЖЛИВИХ ЕТАПІВ</span></div>
-  <div class="stat glass reveal"><b class="counter" data-target="25" data-suffix="+">0</b><span>АКТИВНИХ УЧАСНИКІВ</span></div>
+  <div class="stat glass reveal"><b class="counter" data-target="25" data-suffix="+">0</b><span>АКТИВНИХ УЧАСНИКІВ СІМ'Ї</span></div>
   <div class="stat glass reveal"><b>∞</b><span>СПІЛЬНИХ СПОГАДІВ</span></div>
   <div class="stat glass reveal"><b>1</b><span>СПІЛЬНА ІСТОРІЯ</span></div>
  </div>
 </section>
 
 <section id="letters">
- <div class="heading reveal"><small>ДВА ПОГЛЯДИ</small><h2>Особисті спогади</h2><p>Ті самі події, але кожен пам'ятає їх по-своєму.</p></div>
+ <div class="heading reveal">
+  <small>ДВА ПОГЛЯДИ</small>
+  <h2>Особисті спогади</h2>
+  <p>Ті самі події, але кожен пам'ятає їх по-своєму.</p>
+ </div>
  <div class="letters">
-  <div class="letter glass reveal"><h3>✉️ Від Тимофія Морріса</h3>Для мене цей рік став можливістю довести самому собі, що навіть після помилок можна рухатися вперед. Я пройшов через різні організації, отримав нові посади та познайомився з багатьма людьми.<br><br>Але особливо ціную те, що наша спільна робота з Кевіном не завершилася після ЗСУ. Ми пройшли ще декілька етапів і створили власну справу.<div class="sign">З повагою, Тимофій Морріс.</div></div>
-  <div class="letter glass reveal"><h3>✉️ Від Кевіна Морріса</h3>Для мене все почалося зі звичайного знайомства в ЗСУ. Тоді я навіть не міг уявити, що згодом ми стільки всього пройдемо разом.<br><br>Було багато спільної роботи, нових знайомств та різних ситуацій. Приємно бачити, як наша історія продовжується, а MorrisFamQ поступово розвивається.<div class="sign">З повагою, Кевін Морріс.</div></div>
+  <div class="letter glass reveal">
+   <h3>✉️ Від Тимофія Морріса</h3>
+   Для мене цей рік став можливістю довести самому собі, що навіть після помилок можна рухатися вперед. Я пройшов через різні організації, отримав нові посади та познайомився з багатьма людьми.
+   <br><br>Але особливо ціную те, що наша спільна робота з Кевіном не завершилася після ЗСУ. Ми пройшли ще декілька етапів і створили власну сім'ю.
+   <div class="sign">З повагою, Тимофій Морріс.</div>
+  </div>
+  <div class="letter glass reveal">
+   <h3>✉️ Від Кевіна Морріса</h3>
+   Для мене все почалося зі звичайного знайомства в ЗСУ. Тоді я навіть не міг уявити, що згодом ми стільки всього пройдемо разом.
+   <br><br>Було багато спільної роботи, нових знайомств та різних ситуацій. Приємно бачити, як наша історія продовжується, а MorrisFamQ поступово стає справжньою сім'єю.
+   <div class="sign">З повагою, Кевін Морріс.</div>
+  </div>
  </div>
 </section>
 
@@ -265,12 +343,16 @@ footer b{color:var(--gold)}
   <div class="achievement glass reveal"><i>🏅</i><div><b>Повернення довіри</b><p>Новий початок після попередніх помилок.</p></div></div>
   <div class="achievement glass reveal"><i>🏛️</i><div><b>Керівні посади</b><p>Досвід управління різними організаціями.</p></div></div>
   <div class="achievement glass reveal"><i>🤝</i><div><b>Спільна команда</b><p>Повернення до роботи разом у СБУ.</p></div></div>
-  <div class="achievement glass reveal"><i>💎</i><div><b>Створення MorrisFamQ</b><p>Власна спільнота та понад 25 активних учасників.</p></div></div>
+  <div class="achievement glass reveal"><i>💎</i><div><b>Створення MorrisFamQ</b><p>Власна сім'я та понад 25 активних учасників.</p></div></div>
  </div>
 </section>
 
 <section id="gifts">
- <div class="heading reveal"><small>РІЗДВЯНЕ ДИВО</small><h2>Три особливі подарунки 🎁</h2><p>Кожен подарунок приховує маленьке послання.</p></div>
+ <div class="heading reveal">
+  <small>РІЗДВЯНЕ ДИВО</small>
+  <h2>Три особливі подарунки 🎁</h2>
+  <p>Кожен подарунок приховує маленьке послання.</p>
+ </div>
  <div class="gift-grid">
   <div class="gift-card glass reveal" onclick="gift(1)"><div>🎁</div><h3>Подарунок №1</h3><p>Відкрити спогад</p></div>
   <div class="gift-card glass reveal" onclick="gift(2)"><div>🎄</div><h3>Подарунок №2</h3><p>Відкрити побажання</p></div>
@@ -279,7 +361,11 @@ footer b{color:var(--gold)}
 </section>
 
 <section>
- <div class="heading reveal"><small>НОВОРІЧНИЙ МОМЕНТ</small><h2>До нового року залишилося</h2><p>Час для нових історій та нових можливостей.</p></div>
+ <div class="heading reveal">
+  <small>НОВОРІЧНИЙ МОМЕНТ</small>
+  <h2>До нового року залишилося</h2>
+  <p>Час для нових історій та нових можливостей.</p>
+ </div>
  <div id="countdown">
   <div class="timebox glass"><b id="days">00</b><span>ДНІВ</span></div>
   <div class="timebox glass"><b id="hours">00</b><span>ГОДИН</span></div>
@@ -296,6 +382,7 @@ footer b{color:var(--gold)}
   <br><button class="gold-btn" onclick="fireworks()">✨ Запустити новорічне диво</button>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -307,8 +394,23 @@ footer b{color:var(--gold)}
 </footer>
 
 <button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
-<div class="modal-bg" id="modal"><div class="modal glass"><div style="font-size:55px" id="modalEmoji">🎁</div><h2 id="modalTitle">Подарунок</h2><p id="modalText"></p><button class="gold-btn" onclick="closeModal()">Закрити ✨</button></div></div>
-<div class="modal-bg" id="lightbox" onclick="if(event.target===this)closePhoto()"><div style="text-align:center"><button class="icon-btn" onclick="closePhoto()" style="margin-bottom:15px">✕</button><br><img id="largePhoto" src="" alt="Фото"></div></div>
+
+<div class="modal-bg" id="modal">
+ <div class="modal glass">
+  <div style="font-size:55px" id="modalEmoji">🎁</div>
+  <h2 id="modalTitle">Подарунок</h2>
+  <p id="modalText"></p>
+  <button class="gold-btn" onclick="closeModal()">Закрити ✨</button>
+ </div>
+</div>
+
+<div class="modal-bg" id="lightbox" onclick="if(event.target===this)closePhoto()">
+ <div style="text-align:center">
+  <button class="icon-btn" onclick="closePhoto()" style="margin-bottom:15px">✕</button>
+  <br><img id="largePhoto" src="" alt="Фото">
+ </div>
+</div>
+
 <div id="toast">✨ Збережено в наших спогадах</div>
 
 <script>
@@ -321,275 +423,333 @@ for(let i=0;i<48;i++){
  $('bulbs').appendChild(b);
 }
 
-// НОВОРІЧНА МУЗИКА: ОРИГІНАЛЬНА МЕЛОДІЯ
+// =====================================
+// АНГЕЛЬСЬКА ЗИМОВА МУЗИКА
+// СИНТЕЗОВАНИЙ БАГАТОГОЛОСИЙ ХОР
+// =====================================
 
+let musicOn=false;
+let audioContext=null;
+let masterVolume=null;
+let musicTimer=null;
+let bellTimer=null;
+let chordIndex=0;
+let bellIndex=0;
+let activeNodes=[];
 
-
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Choir</title>
-<style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  background:radial-gradient(ellipse at top,#24466e,#071326 75%);
-  color:white;
-  font-family:Arial,sans-serif;
-}
-
-.player {
-  width:min(420px,92%);
-  padding:30px 22px;
-  text-align:center;
-  border:1px solid #a9c9ee66;
-  border-radius:25px;
-  background:#ffffff12;
-  backdrop-filter:blur(15px);
-  box-shadow:0 15px 60px #0008;
-}
-
-h2 { font-weight:400; letter-spacing:2px; }
-
-#musicToggle {
-  width:100%;
-  padding:16px;
-  border:1px solid #d8eaff;
-  border-radius:30px;
-  background:linear-gradient(120deg,#426a9c,#829fc4);
-  color:white;
-  font-size:16px;
-  cursor:pointer;
-}
-
-#musicToggle:hover { filter:brightness(1.2); }
-
-.volume {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-top:25px;
-}
-
-#volumeSlider {
-  flex:1;
-  accent-color:#c9e5ff;
-  cursor:pointer;
-}
-
-#volumeValue { min-width:42px; }
-
-.status {
-  margin-top:20px;
-  color:#c7dafa;
-  font-size:13px;
-}
-</style>
-</head>
-
-<body>
-<div class="player">
-  <div style="font-size:38px">❄️ 👼 ❄️</div>
-  <h2>CHRISTMAS CHOIR</h2>
-  <p>Різдвяна хорова атмосфера</p>
-
-  <button id="musicToggle">▶ Увімкнути хор</button>
-
-  <div class="volume">
-    <span id="volumeIcon">🔉</span>
-    <input id="volumeSlider" type="range"
-           min="0" max="100" value="40">
-    <span id="volumeValue">40%</span>
-  </div>
-
-  <div class="status" id="status">Музика вимкнена</div>
-</div>
-
-<script>
-const button = document.getElementById('musicToggle');
-const slider = document.getElementById('volumeSlider');
-const volumeValue = document.getElementById('volumeValue');
-const volumeIcon = document.getElementById('volumeIcon');
-const statusText = document.getElementById('status');
-
-let ctx = null;
-let master = null;
-let playing = false;
-let timer = null;
-let step = 0;
-
-const chords = [
- [261.63,329.63,392,523.25],
- [220,261.63,329.63,440],
- [174.61,220,261.63,349.23],
- [196,246.94,293.66,392],
- [261.63,329.63,392,523.25]
+const chords=[
+ [261.63,329.63,392.00,493.88],
+ [196.00,246.94,293.66,392.00],
+ [220.00,261.63,329.63,392.00],
+ [174.61,220.00,261.63,329.63],
+ [261.63,329.63,392.00,493.88],
+ [196.00,246.94,293.66,392.00],
+ [220.00,261.63,329.63,392.00],
+ [174.61,220.00,261.63,349.23]
 ];
 
-function updateVolume() {
- const v = Number(slider.value);
- volumeValue.textContent = v + '%';
- volumeIcon.textContent =
-   v===0?'🔇':v<35?'🔈':v<70?'🔉':'🔊';
+const bells=[
+ 523.25,659.25,783.99,659.25,
+ 587.33,659.25,523.25,392.00,
+ 440.00,523.25,659.25,523.25,
+ 493.88,587.33,659.25,523.25
+];
 
- if(master && ctx) {
-   master.gain.setTargetAtTime(
-     playing ? v/100*0.35 : 0,
-     ctx.currentTime,0.1
-   );
+function getVolume(){
+ return Number($('volume').value)/100;
+}
+
+function updateVolume(){
+ let v=getVolume();
+ $('volumeLabel').textContent=Math.round(v*100)+'%';
+
+ if(masterVolume && audioContext){
+  masterVolume.gain.setTargetAtTime(
+   v*.75,
+   audioContext.currentTime,
+   .15
+  );
  }
 }
 
-slider.addEventListener('input',updateVolume);
+function createChoirVoice(freq,volume,duration){
+ if(!musicOn || !audioContext)return;
 
-function playTone(freq,duration,volume,type='sine') {
- if(!playing)return;
+ const now=audioContext.currentTime;
+ const osc1=audioContext.createOscillator();
+ const osc2=audioContext.createOscillator();
+ const filter=audioContext.createBiquadFilter();
+ const gain=audioContext.createGain();
 
- const osc=ctx.createOscillator();
- const gain=ctx.createGain();
- const filter=ctx.createBiquadFilter();
+ osc1.type='sine';
+ osc2.type='triangle';
 
- osc.type=type;
- osc.frequency.value=freq;
+ osc1.frequency.value=freq;
+ osc2.frequency.value=freq*1.003;
+ osc2.detune.value=-4;
+
  filter.type='lowpass';
- filter.frequency.value=1400;
+ filter.frequency.value=1500;
+ filter.Q.value=.4;
 
- const now=ctx.currentTime;
- gain.gain.setValueAtTime(0.001,now);
- gain.gain.linearRampToValueAtTime(volume,now+0.5);
- gain.gain.setValueAtTime(volume,now+duration*0.65);
- gain.gain.linearRampToValueAtTime(0.001,now+duration);
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.linearRampToValueAtTime(volume,now+1.1);
+ gain.gain.setValueAtTime(volume,now+duration-1.1);
+ gain.gain.linearRampToValueAtTime(.0001,now+duration);
+
+ osc1.connect(filter);
+ osc2.connect(filter);
+ filter.connect(gain);
+ gain.connect(masterVolume);
+
+ osc1.start(now);
+ osc2.start(now);
+
+ osc1.stop(now+duration+.1);
+ osc2.stop(now+duration+.1);
+
+ activeNodes.push(osc1,osc2);
+}
+
+function playChoir(){
+ if(!musicOn)return;
+
+ const chord=chords[chordIndex%chords.length];
+
+ chord.forEach((freq,i)=>{
+  createChoirVoice(freq,.038,4.2);
+  createChoirVoice(freq/2,.012,4.2);
+ });
+
+ chordIndex++;
+ musicTimer=setTimeout(playChoir,3500);
+}
+
+function playBell(){
+ if(!musicOn)return;
+
+ const now=audioContext.currentTime;
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ const filter=audioContext.createBiquadFilter();
+
+ osc.type='sine';
+ osc.frequency.value=bells[bellIndex%bells.length];
+
+ filter.type='lowpass';
+ filter.frequency.value=1800;
+
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.linearRampToValueAtTime(.035,now+.15);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+2.1);
 
  osc.connect(filter);
  filter.connect(gain);
- gain.connect(master);
+ gain.connect(masterVolume);
+
  osc.start(now);
- osc.stop(now+duration+0.1);
+ osc.stop(now+2.2);
+
+ bellIndex++;
+ bellTimer=setTimeout(playBell,1100);
 }
 
-function playChord() {
- if(!playing)return;
+async function startMusic(){
+ try{
+  if(!audioContext){
+   const AudioEngine=window.AudioContext||window.webkitAudioContext;
 
- const c=chords[step%chords.length];
+   if(!AudioEngine){
+    notify('Браузер не підтримує відтворення музики');
+    return;
+   }
 
- // Низький голос
- playTone(c[0]/2,3.5,0.045,'sine');
+   audioContext=new AudioEngine();
 
- // Середні голоси
- playTone(c[0],3.3,0.025,'triangle');
- playTone(c[1],3.3,0.022,'sine');
- playTone(c[2],3.3,0.025,'triangle');
+   masterVolume=audioContext.createGain();
+   masterVolume.gain.value=getVolume()*.75;
 
- // Високий хор
- playTone(c[3],3.1,0.018,'sine');
+   masterVolume.connect(audioContext.destination);
+  }
 
- // Ніжна верхня мелодія
- playTone(c[2]*1.5,2.5,0.008,'sine');
+  await audioContext.resume();
 
- step++;
- timer=setTimeout(playChord,3000);
+  if(musicOn)return;
+
+  musicOn=true;
+  chordIndex=0;
+  bellIndex=0;
+
+  updateVolume();
+
+  $('musicToggle').textContent='🎵';
+  $('musicToggle').title='Вимкнути музику';
+
+  playChoir();
+  playBell();
+
+  notify('Ангельська зимова музика увімкнена 👼❄️');
+
+ }catch(error){
+  console.error('Music error:',error);
+  notify('Не вдалося запустити музику. Спробуй ще раз.');
+ }
 }
 
-button.addEventListener('click',async()=>{
- try {
-  if(!ctx) {
-   ctx=new(window.AudioContext||window.webkitAudioContext)();
-   master=ctx.createGain();
-   master.connect(ctx.destination);
-  }
+function stopMusic(){
+ musicOn=false;
 
-  await ctx.resume();
+ clearTimeout(musicTimer);
+ clearTimeout(bellTimer);
 
-  if(playing) {
-   playing=false;
-   clearTimeout(timer);
-   master.gain.setTargetAtTime(0,ctx.currentTime,0.15);
-   button.textContent='▶ Увімкнути хор';
-   statusText.textContent='Музика вимкнена';
-  } else {
-   playing=true;
-   step=0;
-   updateVolume();
-   playChord();
-   button.textContent='Ⅱ Вимкнути хор';
-   statusText.textContent='❄️ Різдвений хор звучить';
-  }
- } catch(e) {
-  statusText.textContent='Помилка аудіо: '+e.message;
+ if(masterVolume && audioContext){
+  masterVolume.gain.setTargetAtTime(
+   0,
+   audioContext.currentTime,
+   .15
+  );
+ }
+
+ $('musicToggle').textContent='🔇';
+ $('musicToggle').title='Увімкнути музику';
+
+ notify('Музику вимкнено');
+}
+
+$('musicToggle').onclick=()=>{
+ if(musicOn)stopMusic();
+ else startMusic();
+};
+
+$('volume').addEventListener('input',()=>{
+ updateVolume();
+
+ if(getVolume()===0 && musicOn){
+  notify('Гучність вимкнена');
  }
 });
 
-updateVolume();
-</script>
-</body>
-</html>
-
-
-
-// ВХІД І АВТОЗАПУСК ПІСЛЯ НАТИСКАННЯ
+// ВХІД
 $('enter').onclick=async()=>{
  $('intro').classList.add('hide');
- try{await startMusic()}catch(e){notify('Натисни 🎵 для музики')}
+
+ await startMusic();
+
  fireworks();
 };
 
 // СНІГ
-const snow=$('snow'),ctx=snow.getContext('2d');
-let snowEnabled=true,flakes=[];
+const snow=$('snow');
+const ctx=snow.getContext('2d');
+
+let snowEnabled=true;
+let flakes=[];
+
 function resize(){
  let d=Math.min(devicePixelRatio||1,2);
- snow.width=innerWidth*d;snow.height=innerHeight*d;
- snow.style.width=innerWidth+'px';snow.style.height=innerHeight+'px';
+
+ snow.width=innerWidth*d;
+ snow.height=innerHeight*d;
+ snow.style.width=innerWidth+'px';
+ snow.style.height=innerHeight+'px';
+
  ctx.setTransform(d,0,0,d,0,0);
- flakes=Array.from({length:170},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+.5,v:Math.random()*1.5+.4,w:Math.random()-.5}));
+
+ flakes=Array.from({length:170},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*2.5+.5,
+  v:Math.random()*1.5+.4,
+  w:Math.random()-.5
+ }));
 }
+
 function snowLoop(){
  ctx.clearRect(0,0,innerWidth,innerHeight);
- if(snowEnabled)flakes.forEach(f=>{
-  ctx.fillStyle='rgba(255,255,255,.8)';
-  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
-  f.y+=f.v;f.x+=f.w+Math.sin(f.y/35)*.3;
-  if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth}
- });
+
+ if(snowEnabled){
+  flakes.forEach(f=>{
+   ctx.fillStyle='rgba(255,255,255,.8)';
+   ctx.beginPath();
+   ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+   ctx.fill();
+
+   f.y+=f.v;
+   f.x+=f.w+Math.sin(f.y/35)*.3;
+
+   if(f.y>innerHeight){
+    f.y=-5;
+    f.x=Math.random()*innerWidth;
+   }
+  });
+ }
+
  requestAnimationFrame(snowLoop);
 }
-resize();addEventListener('resize',resize);snowLoop();
+
+resize();
+addEventListener('resize',resize);
+snowLoop();
 
 // ЗІРКИ
-const starCanvas=$('stars'),sctx=starCanvas.getContext('2d');
+const starCanvas=$('stars');
+const sctx=starCanvas.getContext('2d');
 let starData=[];
+
 function resizeStars(){
  let d=Math.min(devicePixelRatio||1,2);
- starCanvas.width=innerWidth*d;starCanvas.height=innerHeight*d;
- starCanvas.style.width=innerWidth+'px';starCanvas.style.height=innerHeight+'px';
+
+ starCanvas.width=innerWidth*d;
+ starCanvas.height=innerHeight*d;
+ starCanvas.style.width=innerWidth+'px';
+ starCanvas.style.height=innerHeight+'px';
+
  sctx.setTransform(d,0,0,d,0,0);
- starData=Array.from({length:90},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7,p:Math.random()*6}));
+
+ starData=Array.from({length:90},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.7,
+  p:Math.random()*6
+ }));
 }
+
 function starLoop(){
  sctx.clearRect(0,0,innerWidth,innerHeight);
+
  starData.forEach(s=>{
-  s.p+=.025;sctx.globalAlpha=.2+(Math.sin(s.p)+1)*.3;
-  sctx.fillStyle='#d9f1ff';sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fill();
+  s.p+=.025;
+  sctx.globalAlpha=.2+(Math.sin(s.p)+1)*.3;
+  sctx.fillStyle='#d9f1ff';
+  sctx.beginPath();
+  sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  sctx.fill();
  });
- sctx.globalAlpha=1;requestAnimationFrame(starLoop);
+
+ sctx.globalAlpha=1;
+ requestAnimationFrame(starLoop);
 }
-resizeStars();addEventListener('resize',resizeStars);starLoop();
+
+resizeStars();
+addEventListener('resize',resizeStars);
+starLoop();
 
 // ПОЯВА ЕЛЕМЕНТІВ
 const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}});
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   e.target.classList.add('show');
+   observer.unobserve(e.target);
+  }
+ });
 },{threshold:.12});
+
 document.querySelectorAll('.reveal,.event').forEach(e=>observer.observe(e));
 
 // ПРОГРЕС
 addEventListener('scroll',()=>{
  let max=document.documentElement.scrollHeight-innerHeight;
+
  $('progress').style.width=(max>0?scrollY/max*100:0)+'%';
  $('top').classList.toggle('visible',scrollY>400);
 });
@@ -600,13 +760,18 @@ $('snowToggle').onclick=()=>{
  $('snowToggle').style.opacity=snowEnabled?1:.4;
  notify(snowEnabled?'Сніг увімкнено ❄️':'Сніг вимкнено');
 };
+
 $('lightToggle').onclick=()=>{
  let g=$('bulbs');
  g.style.display=g.style.display==='none'?'flex':'none';
  notify('Гірлянди змінено 💡');
 };
+
 $('auroraToggle').onclick=()=>{
- $('aurora').style.opacity=$('aurora').style.opacity==='0'?'1':'0';
+ let a=$('aurora');
+ let hidden=a.style.opacity==='0';
+
+ a.style.opacity=hidden?'1':'0';
  notify('Північне сяйво змінено 🌌');
 };
 
@@ -615,119 +780,206 @@ function openPhoto(src){
  $('largePhoto').src=src;
  $('lightbox').classList.add('open');
 }
-function closePhoto(){$('lightbox').classList.remove('open')}
+
+function closePhoto(){
+ $('lightbox').classList.remove('open');
+}
 
 // ПОДАРУНКИ
 const gifts={
- 1:['📸','Спогади','Найкращі моменти — це ті, які залишаються з нами навіть після завершення подій. Дякуємо за спільний шлях!'],
- 2:['🎄','Різдвяне побажання','Нехай новий рік принесе нові можливості, щирих людей, цікаві пригоди та багато приводів для радості!'],
- 3:['⭐','Особливий сюрприз','Попереду ще багато історій, які тільки чекають свого часу. Нехай ваша спільна справа продовжує розвиватися!']
+ 1:[
+  '📸',
+  'Спогади',
+  'Найкращі моменти — це ті, які залишаються з нами навіть після завершення подій. Дякуємо за спільний шлях!'
+ ],
+ 2:[
+  '🎄',
+  'Різдвяне побажання',
+  'Нехай новий рік принесе нові можливості, щирих людей, цікаві пригоди та багато приводів для радості!'
+ ],
+ 3:[
+  '⭐',
+  'Особливий сюрприз',
+  'Попереду ще багато історій, які тільки чекають свого часу. Нехай наша сім'я продовжує розвиватися!'
+ ]
 };
+
 function gift(n){
  let g=gifts[n];
+
  $('modalEmoji').textContent=g[0];
  $('modalTitle').textContent=g[1];
  $('modalText').textContent=g[2];
+
  $('modal').classList.add('open');
 }
-function closeModal(){$('modal').classList.remove('open')}
+
+function closeModal(){
+ $('modal').classList.remove('open');
+}
 
 // ВІДЛІК ДО НОВОГО РОКУ
 function countdown(){
- let now=new Date(),target=new Date(now.getFullYear()+1,0,1);
+ let now=new Date();
+ let target=new Date(now.getFullYear()+1,0,1);
  let diff=Math.max(0,target-now);
+
  $('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
  $('hours').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
  $('minutes').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
  $('seconds').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
 }
-countdown();setInterval(countdown,1000);
+
+countdown();
+setInterval(countdown,1000);
 
 // ЛІЧИЛЬНИКИ
 const counters=document.querySelectorAll('.counter');
+
 const counterObserver=new IntersectionObserver(entries=>{
  entries.forEach(e=>{
   if(e.isIntersecting){
-   let el=e.target,target=Number(el.dataset.target),suffix=el.dataset.suffix||'',start=performance.now();
+   let el=e.target;
+   let target=Number(el.dataset.target);
+   let suffix=el.dataset.suffix||'';
+   let start=performance.now();
+
    function update(now){
     let p=Math.min((now-start)/1600,1);
-    el.textContent=Math.floor(target*(1-Math.pow(1-p,3)))+suffix;
+
+    el.textContent=
+     Math.floor(target*(1-Math.pow(1-p,3)))+suffix;
+
     if(p<1)requestAnimationFrame(update);
    }
-   requestAnimationFrame(update);counterObserver.unobserve(el);
+
+   requestAnimationFrame(update);
+   counterObserver.unobserve(el);
   }
  });
 });
+
 counters.forEach(c=>counterObserver.observe(c));
 
 // ФЕЄРВЕРК
-const fw=$('fireworks'),fctx=fw.getContext('2d');
+const fw=$('fireworks');
+const fctx=fw.getContext('2d');
 let particles=[];
+
 function fireworks(){
- fw.width=innerWidth;fw.height=innerHeight;
+ fw.width=innerWidth;
+ fw.height=innerHeight;
+
  for(let j=0;j<7;j++){
-  let x=Math.random()*fw.width,y=Math.random()*fw.height*.55;
+  let x=Math.random()*fw.width;
+  let y=Math.random()*fw.height*.55;
+
   for(let i=0;i<55;i++){
-   let a=Math.random()*Math.PI*2,v=Math.random()*5+1;
-   particles.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:1,color:['#ffe2a1','#8edaff','#ff8297','#b79aff'][j%4]});
+   let a=Math.random()*Math.PI*2;
+   let v=Math.random()*5+1;
+
+   particles.push({
+    x,y,
+    dx:Math.cos(a)*v,
+    dy:Math.sin(a)*v,
+    life:1,
+    color:['#ffe2a1','#8edaff','#ff8297','#b79aff'][j%4]
+   });
   }
  }
+
  notify('Нехай здійснюються мрії! ✨');
 }
+
 function animateFireworks(){
  fctx.clearRect(0,0,fw.width,fw.height);
+
  particles=particles.filter(p=>p.life>0);
+
  particles.forEach(p=>{
-  p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.life-=.012;
-  fctx.globalAlpha=p.life;fctx.fillStyle=p.color;
-  fctx.beginPath();fctx.arc(p.x,p.y,2,0,Math.PI*2);fctx.fill();
+  p.x+=p.dx;
+  p.y+=p.dy;
+  p.dy+=.035;
+  p.life-=.012;
+
+  fctx.globalAlpha=p.life;
+  fctx.fillStyle=p.color;
+
+  fctx.beginPath();
+  fctx.arc(p.x,p.y,2,0,Math.PI*2);
+  fctx.fill();
  });
- fctx.globalAlpha=1;requestAnimationFrame(animateFireworks);
+
+ fctx.globalAlpha=1;
+ requestAnimationFrame(animateFireworks);
 }
-fw.width=innerWidth;fw.height=innerHeight;
-addEventListener('resize',()=>{fw.width=innerWidth;fw.height=innerHeight});
+
+fw.width=innerWidth;
+fw.height=innerHeight;
+
+addEventListener('resize',()=>{
+ fw.width=innerWidth;
+ fw.height=innerHeight;
+});
+
 animateFireworks();
 
 // ЛІТАЮЧІ ПРИКРАСИ
 const decorations=['❄️','✨','⭐','🎄','🔔','🎁'];
+
 for(let i=0;i<18;i++){
  let el=document.createElement('div');
+
  el.className='floating-decoration';
  el.textContent=decorations[i%decorations.length];
  el.style.left=Math.random()*100+'vw';
  el.style.top=Math.random()*100+'vh';
  el.style.animationDelay=Math.random()*8+'s';
  el.style.animationDuration=(5+Math.random()*8)+'s';
+
  document.body.appendChild(el);
 }
 
 // ДОДАТКОВІ СНІЖИНКИ
 function createSnowEmoji(){
  let el=document.createElement('div');
+
  el.className='snow-emoji';
  el.textContent=['❄','✦','❅','❄'][Math.floor(Math.random()*4)];
  el.style.left=Math.random()*100+'vw';
  el.style.fontSize=(10+Math.random()*20)+'px';
  el.style.setProperty('--drift',(Math.random()*160-80)+'px');
  el.style.animationDuration=(6+Math.random()*8)+'s';
+
  document.body.appendChild(el);
+
  setTimeout(()=>el.remove(),15000);
 }
+
 setInterval(createSnowEmoji,350);
 
 // СПОВІЩЕННЯ
 let toastTimer;
+
 function notify(message){
  $('toast').textContent=message;
  $('toast').classList.add('show');
+
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600);
+
+ toastTimer=setTimeout(()=>{
+  $('toast').classList.remove('show');
+ },2600);
 }
 
 // КЛАВІАТУРА
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeModal();closePhoto()}
+ if(e.key==='Escape'){
+  closeModal();
+  closePhoto();
+ }
 });
 </script>
+
 </body>
 </html>
