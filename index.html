@@ -322,13 +322,15 @@ for(let i=0;i<48;i++){
 }
 
 // НОВОРІЧНА МУЗИКА: ОРИГІНАЛЬНА МЕЛОДІЯ
-let musicOn=false;
-let audioContext=null;
-let masterVolume=null;
-let musicTimer=null;
-let noteIndex=0;
 
-const melody=[
+// 🎄 НОВА НОВОРІЧНА МУЗИКА
+let musicOn = false;
+let audioContext = null;
+let masterVolume = null;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
  [523.25,.35],[659.25,.35],[783.99,.55],
  [659.25,.35],[783.99,.35],[880,.65],
  [783.99,.35],[659.25,.35],[587.33,.55],
@@ -336,65 +338,100 @@ const melody=[
  [523.25,.35],[440,.35],[523.25,.7],
  [587.33,.35],[659.25,.35],[783.99,.8],
  [880,.35],[783.99,.35],[659.25,.7],
- [587.33,.35],[523.25,.35],[440,.8]
+ [587.33,.35],[523.25,.35],[440,.8],
+ [523.25,.35],[659.25,.35],[783.99,.55],
+ [880,.35],[988,.35],[1046.5,.9]
 ];
 
-async function startMusic(){
- if(!audioContext){
-  audioContext=new(window.AudioContext||window.webkitAudioContext)();
-  masterVolume=audioContext.createGain();
-  masterVolume.gain.value=.48;
+async function startMusic() {
+ if (!audioContext) {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  masterVolume = audioContext.createGain();
+  masterVolume.gain.value = 0;
   masterVolume.connect(audioContext.destination);
  }
+
  await audioContext.resume();
- musicOn=true;
- masterVolume.gain.setTargetAtTime(.48,audioContext.currentTime,.3);
- noteIndex=0;
- playNote();
- $('musicToggle').textContent='🎵';
+
+ musicOn = true;
+ noteIndex = 0;
+
+ masterVolume.gain.setTargetAtTime(
+  0.65, audioContext.currentTime, 0.8
+ );
+
+ $('musicToggle').textContent = '🎵';
  notify('Різдвяна музика грає 🎄');
+
+ playNote();
 }
 
-function tone(freq,duration,volume=.055){
- if(!musicOn)return;
- const osc=audioContext.createOscillator();
- const gain=audioContext.createGain();
- osc.type='sine';
- osc.frequency.value=freq;
- const now=audioContext.currentTime;
- gain.gain.setValueAtTime(.001,now);
- gain.gain.linearRampToValueAtTime(volume,now+.06);
- gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+function tone(freq, duration, volume = .07, type = 'sine') {
+ if (!musicOn) return;
+
+ const osc = audioContext.createOscillator();
+ const gain = audioContext.createGain();
+
+ osc.type = type;
+ osc.frequency.value = freq;
+
+ const now = audioContext.currentTime;
+
+ gain.gain.setValueAtTime(.001, now);
+ gain.gain.linearRampToValueAtTime(volume, now + .04);
+ gain.gain.exponentialRampToValueAtTime(.001, now + duration);
+
  osc.connect(gain);
  gain.connect(masterVolume);
+
  osc.start(now);
- osc.stop(now+duration);
+ osc.stop(now + duration);
 }
 
-function playNote(){
- if(!musicOn)return;
- const note=melody[noteIndex%melody.length];
- tone(note[0],note[1]);
- if(noteIndex%3===0)tone(note[0]*2,.65,.025);
- if(noteIndex%4===0)tone(note[0]/2,.8,.018);
- noteIndex++;
- musicTimer=setTimeout(playNote,450);
-}
+function playNote() {
+ if (!musicOn) return;
 
-function stopMusic(){
- musicOn=false;
- clearTimeout(musicTimer);
- if(masterVolume){
-  masterVolume.gain.setTargetAtTime(0,audioContext.currentTime,.12);
+ const note = melody[noteIndex % melody.length];
+
+ // Основна мелодія
+ tone(note[0], note[1], .09, 'sine');
+
+ // Дзвіночки
+ tone(note[0] * 2, .55, .035, 'triangle');
+
+ // Низький музичний супровід
+ if (noteIndex % 2 === 0) {
+  tone(note[0] / 2, .7, .035, 'triangle');
  }
- $('musicToggle').textContent='🔇';
+
+ // Додатковий святковий звук
+ if (noteIndex % 4 === 0) {
+  tone(note[0] * 1.5, .4, .018, 'sine');
+ }
+
+ noteIndex++;
+ musicTimer = setTimeout(playNote, 450);
+}
+
+function stopMusic() {
+ musicOn = false;
+ clearTimeout(musicTimer);
+
+ if (masterVolume) {
+  masterVolume.gain.setTargetAtTime(
+   0, audioContext.currentTime, .2
+  );
+ }
+
+ $('musicToggle').textContent = '🔇';
  notify('Музику вимкнено');
 }
 
-$('musicToggle').onclick=()=>{
- if(musicOn)stopMusic();
+$('musicToggle').onclick = () => {
+ if (musicOn) stopMusic();
  else startMusic();
 };
+
 
 // ВХІД І АВТОЗАПУСК ПІСЛЯ НАТИСКАННЯ
 $('enter').onclick=async()=>{
