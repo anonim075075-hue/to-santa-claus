@@ -323,112 +323,179 @@ for(let i=0;i<48;i++){
 
 // НОВОРІЧНА МУЗИКА: ОРИГІНАЛЬНА МЕЛОДІЯ
 
- 
-let musicOn = false;
-let audioContext = null;
-let masterVolume = null;
-let musicTimer = null;
-let noteIndex = 0;
 
-const melody = [
- [261.63,0.8],[392.00,0.8],[523.25,1.1],
- [493.88,0.8],[440.00,0.8],[392.00,1.2],
- [349.23,0.8],[440.00,0.8],[523.25,1.2],
- [587.33,0.8],[523.25,0.8],[493.88,1.2],
- [392.00,0.8],[493.88,0.8],[587.33,1.2],
- [523.25,0.8],[440.00,0.8],[392.00,1.3],
- [349.23,0.8],[392.00,0.8],[523.25,1.2],
- [440.00,0.8],[392.00,0.8],[261.63,1.8]
-];
+<div class="music-player">
+  <button id="musicToggle">👼 Увімкнути різдвяний хор</button>
+  <div class="volume-control">
+    <span id="volumeIcon">🔉</span>
+    <input id="volumeSlider" type="range" min="0" max="100" value="40">
+    <span id="volumeValue">40%</span>
+  </div>
+</div>
 
-async function startMusic() {
- if (!audioContext) {
-  audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  masterVolume = audioContext.createGain();
-  masterVolume.gain.value = 0.28;
-  masterVolume.connect(audioContext.destination);
- }
-
- await audioContext.resume();
- if (musicOn) return;
-
- musicOn = true;
- noteIndex = 0;
- masterVolume.gain.setTargetAtTime(
-  0.28, audioContext.currentTime, 1
- );
-
- playNote();
- $('musicToggle').textContent = '🎵';
- notify('✨ Різдвяне диво починається...');
+<style>
+.music-player {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  padding:18px;
+  border-radius:25px;
+  background:rgba(17,35,65,.88);
+  border:1px solid rgba(225,235,255,.45);
+  box-shadow:0 0 30px rgba(190,215,255,.2);
+  backdrop-filter:blur(15px);
 }
-
-function tone(freq, duration, volume = 0.025, type = 'sine', delay = 0) {
- if (!musicOn) return;
-
- const osc = audioContext.createOscillator();
- const gain = audioContext.createGain();
- const now = audioContext.currentTime + delay;
-
- osc.type = type;
- osc.frequency.value = freq;
-
- gain.gain.setValueAtTime(0.001, now);
- gain.gain.linearRampToValueAtTime(volume, now + 0.25);
- gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
- osc.connect(gain);
- gain.connect(masterVolume);
- osc.start(now);
- osc.stop(now + duration + 0.1);
+#musicToggle {
+  padding:14px 22px;
+  border-radius:30px;
+  border:1px solid #d8e7ff;
+  background:linear-gradient(135deg,#344c78,#849fc7);
+  color:white;
+  cursor:pointer;
+  font-size:15px;
 }
-
-function playNote() {
- if (!musicOn) return;
-
- const [freq, duration] = melody[noteIndex % melody.length];
-
- // Ніжна головна мелодія
- tone(freq, duration, 0.045, 'triangle');
-
- // Глибокий теплий бас
- tone(freq / 2, duration * 1.5, 0.035, 'sine');
-
- // Кінематографічна гармонія
- tone(freq * 1.25, duration, 0.012, 'sine');
-
- // Кришталеві дзвіночки
- if (noteIndex % 3 === 0) {
-  tone(freq * 1.5, 1.4, 0.008, 'sine', 0.2);
- }
-
- // М'який хор
- if (noteIndex % 4 === 0) {
-  tone(freq * 0.75, 1.8, 0.012, 'triangle', 0.1);
- }
-
- noteIndex++;
- musicTimer = setTimeout(playNote, duration * 1000);
+.volume-control {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
 }
-
-function stopMusic() {
- musicOn = false;
- clearTimeout(musicTimer);
-
- if (masterVolume && audioContext) {
-  masterVolume.gain.setTargetAtTime(
-   0, audioContext.currentTime, 0.5
-  );
- }
-
- $('musicToggle').textContent = '🔇';
- notify('Музику вимкнено');
+#volumeSlider {
+  width:125px;
+  accent-color:#dceaff;
 }
+</style>
 
-$('musicToggle').onclick = () => {
- if (musicOn) stopMusic();
- else startMusic();
-};
+<script>
+(() => {
+  let ctx=null, master=null, musicOn=false, timer=null, step=0;
+
+  const toggle=document.getElementById('musicToggle');
+  const slider=document.getElementById('volumeSlider');
+  const value=document.getElementById('volumeValue');
+  const icon=document.getElementById('volumeIcon');
+
+  if(!toggle||!slider||!value||!icon)return;
+
+  const progression=[
+    [261.63,329.63,392.00,523.25],
+    [220.00,261.63,329.63,440.00],
+    [174.61,220.00,261.63,349.23],
+    [196.00,246.94,293.66,392.00],
+    [261.63,329.63,392.00,523.25]
+  ];
+
+  function updateVolume(){
+    const v=Number(slider.value);
+    value.textContent=v+'%';
+    icon.textContent=v===0?'🔇':v<40?'🔈':v<75?'🔉':'🔊';
+
+    if(master&&ctx){
+      master.gain.setTargetAtTime(
+        musicOn?v/100*0.65:0,
+        ctx.currentTime,0.2
+      );
+    }
+  }
+
+  function voice(freq,duration,volume,type,detune=0){
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    const filter=ctx.createBiquadFilter();
+
+    osc.type=type;
+    osc.frequency.value=freq;
+    osc.detune.value=detune;
+
+    filter.type='lowpass';
+    filter.frequency.value=1500;
+
+    gain.gain.setValueAtTime(0.001,ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(
+      volume,ctx.currentTime+0.5
+    );
+    gain.gain.setValueAtTime(
+      volume,ctx.currentTime+duration*0.6
+    );
+    gain.gain.linearRampToValueAtTime(
+      0.001,ctx.currentTime+duration
+    );
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+
+    osc.start();
+    osc.stop(ctx.currentTime+duration+0.1);
+  }
+
+  function playChord(){
+    if(!musicOn)return;
+
+    const chord=progression[step%progression.length];
+
+    // Низький хор
+    voice(chord[0]/2,3.8,0.075,'sine');
+    voice(chord[0],3.5,0.045,'triangle',-4);
+
+    // Середні голоси
+    voice(chord[1],3.6,0.035,'sine',3);
+    voice(chord[2],3.7,0.035,'triangle',-3);
+
+    // Високий ніжний хор
+    voice(chord[3],3.2,0.022,'sine',2);
+
+    // Плавна мелодійна верхня лінія
+    const notes=[chord[2],chord[3],chord[2],chord[1]];
+    voice(notes[step%4]*2,2.3,0.009,'sine');
+
+    step++;
+    timer=setTimeout(playChord,3000);
+  }
+
+  async function startMusic(){
+    try{
+      if(!ctx){
+        ctx=new(window.AudioContext||window.webkitAudioContext)();
+        master=ctx.createGain();
+        master.connect(ctx.destination);
+      }
+
+      await ctx.resume();
+      if(musicOn)return;
+
+      musicOn=true;
+      updateVolume();
+      playChord();
+      toggle.textContent='🔇 Вимкнути хор';
+    }catch(e){
+      console.error(e);
+      toggle.textContent='Спробувати ще раз';
+    }
+  }
+
+  function stopMusic(){
+    musicOn=false;
+    clearTimeout(timer);
+
+    if(master&&ctx){
+      master.gain.setTargetAtTime(0,ctx.currentTime,0.2);
+    }
+
+    toggle.textContent='👼 Увімкнути різдвяний хор';
+  }
+
+  slider.addEventListener('input',updateVolume);
+  toggle.addEventListener('click',()=>{
+    musicOn?stopMusic():startMusic();
+  });
+
+  updateVolume();
+})();
+</script>
+
 
 
 // ВХІД І АВТОЗАПУСК ПІСЛЯ НАТИСКАННЯ
